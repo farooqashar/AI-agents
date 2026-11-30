@@ -127,17 +127,17 @@ WHERE YEAR(date_column) = 2024
 -- ✅ Use range query
 WHERE date_column >= '2024-01-01' AND date_column < '2025-01-01'
 
--- ❌ SELECT in SELECT (N+1 problem)
-SELECT (SELECT name FROM categories WHERE id = p.category_id) FROM products p;
--- ✅ Use JOIN
-SELECT p.*, c.name FROM products p JOIN categories c ON p.category_id = c.id;
+-- ❌ Correlated scalar subquery (runs once per row on some engines)
+SELECT p.*, (SELECT name FROM categories WHERE id = p.category_id) AS category_name FROM products p;
+-- ✅ Prefer an explicit join (LEFT JOIN keeps products with no or unknown category, like the subquery)
+SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.category_id;
 ```
 
 **Index design**:
 - Index foreign keys used in joins
 - Index columns used in WHERE, ORDER BY, GROUP BY
 - Create composite indexes for multi-column queries
-- Order matters in composite indexes (most selective first)
+- Order composite index columns by use: equality filters first, then range filters or ORDER BY columns. Put a column first only if queries filter on it alone
 - Consider covering indexes (include all needed columns)
 - Don't over-index (each index costs on writes)
 - Use partial indexes for filtered queries (Postgres)
