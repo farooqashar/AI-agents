@@ -117,6 +117,7 @@ Request:
 {
   "username": "johndoe",
   "email": "john@example.com",
+  "password": "S3cure-pass!",
   "name": "John Doe"
 }
 
@@ -289,6 +290,7 @@ type User {
   id: ID!
   username: String!
   email: String!
+  name: String
   posts: [Post!]!
   createdAt: DateTime!
 }
@@ -317,12 +319,14 @@ input CreateUserInput {
   username: String!
   email: String!
   password: String!
+  name: String
 }
 
 input UpdateUserInput {
   username: String
   email: String
   password: String
+  name: String
 }
 ```
 
@@ -416,6 +420,16 @@ components:
           type: string
         email:
           type: string
+        name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
     CreateUserInput:
       type: object
       required:
@@ -431,6 +445,8 @@ components:
         password:
           type: string
           format: password
+        name:
+          type: string
 ```
 
 **Documentation elements**:
