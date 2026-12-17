@@ -182,7 +182,7 @@ Response: 200 OK
 **API Keys**:
 ```
 GET /users
-Authorization: Bearer sk_live_abc123def456
+Authorization: Bearer <YOUR_API_KEY>
 ```
 
 **OAuth 2.0**:
